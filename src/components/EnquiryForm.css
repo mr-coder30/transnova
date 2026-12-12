@@ -1,0 +1,195 @@
+/* The container that pulls the card up over the hero */
+.enquiry-wrapper {
+  position: relative;
+  z-index: 10;
+  margin-top: -80px; /* THIS CREATES THE FLOATING EFFECT */
+  padding: 0 4rem;
+  display: flex;
+  justify-content: center;
+}
+
+.enquiry-card {
+  background-color: #151e2d; /* Dark card background */
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 2.5rem;
+  width: 100%;
+  max-width: 1200px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  display: flex;
+  gap: 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* --- Left Side Header --- */
+.enquiry-header {
+  flex: 0 0 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.blue-accent-line {
+  width: 40px;
+  height: 3px;
+  background-color: #3b82f6;
+  margin-bottom: 1rem;
+}
+
+.enquiry-header h2 {
+  font-size: 1.8rem;
+  color: white;
+  margin-bottom: 0.5rem;
+}
+
+.enquiry-header p {
+  color: #94a3b8;
+  font-size: 0.9rem;
+}
+
+/* --- Right Side Form Grid --- */
+.enquiry-form {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem 1rem; /* row-gap col-gap */
+  align-items: start;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.input-group label {
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  font-weight: 500;
+}
+
+/* The input styling with icons */
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  background-color: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.input-wrapper:focus-within {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+.input-wrapper.has-error {
+  border-color: #ef4444; /* Red border for error */
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  color: #64748b;
+}
+
+.input-wrapper input,
+.input-wrapper select {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: white;
+  padding: 12px 12px 12px 40px; /* Space for icon */
+  font-size: 0.9rem;
+  outline: none;
+  appearance: none; /* Removes default select arrow */
+}
+
+.input-wrapper select option {
+  background-color: #1e293b;
+  color: white;
+}
+
+/* Error Text */
+.error-message {
+  color: #ef4444;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+/* Submit Button */
+.submit-group {
+  justify-content: flex-end;
+  height: 100%;
+  padding-top: 26px; /* Aligns button with inputs */
+}
+
+.btn-submit {
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  transition: background 0.2s ease;
+}
+
+.btn-submit:hover {
+  background-color: #2563eb;
+}
+
+/* Success Overlay */
+.success-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-color: rgba(21, 30, 45, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 20;
+  backdrop-filter: blur(4px);
+}
+.success-overlay h3 { color: #10b981; font-size: 2rem; margin-bottom: 0.5rem; }
+.success-overlay p { color: white; }
+
+/* =========================================
+   MOBILE RESPONSIVENESS (Matches your image)
+   ========================================= */
+@media (max-width: 900px) {
+  .enquiry-wrapper {
+    margin-top: -40px; /* Less overlap on mobile */
+    padding: 0 1rem;
+  }
+
+  .enquiry-card {
+    flex-direction: column;
+    padding: 1.5rem;
+    gap: 1.5rem;
+  }
+
+  .enquiry-header {
+    flex: none;
+  }
+
+  .enquiry-form {
+    grid-template-columns: 1fr; /* Single column */
+    gap: 1rem;
+  }
+
+  .submit-group {
+    padding-top: 0;
+  }
+}

@@ -1,0 +1,163 @@
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 4rem;
+  position: fixed; /* Fixed keeps it stuck to the top */
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  background: transparent;
+}
+
+/* Glassmorphism effect when scrolling */
+.navbar.scrolled {
+  background: rgba(11, 17, 32, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 1rem 4rem;
+}
+
+/* --- Logo --- */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  z-index: 1001;
+}
+.logo-icon { color: #5BC0BE; fill: #5BC0BE; }
+.logo-text h1 { font-size: 1.2rem; font-weight: 700; letter-spacing: 0.5px; }
+.logo-text span { font-size: 0.6rem; color: #94a3b8; display: block; }
+
+/* --- Desktop Links --- */
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: #cbd5e1;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease;
+}
+
+.nav-links li a:hover { color: #ffffff; }
+
+.nav-links li a.active-link {
+  background-color: rgba(255, 255, 255, 0.1);
+  padding: 8px 16px;
+  border-radius: 20px;
+  color: #ffffff;
+}
+
+/* --- Quote Button --- */
+.btn-quote {
+  background-color: #ffffff;
+  color: #0b1120;
+  padding: 10px 20px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-quote:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.2);
+}
+
+/* Hide mobile elements on desktop */
+.mobile-toggle, .mobile-quote-btn { display: none; }
+
+/* =========================================
+   MOBILE VIEW (App-like Floating Menu)
+   ========================================= */
+@media (max-width: 900px) {
+  .navbar, .navbar.scrolled { padding: 1rem 1.5rem; }
+
+  .mobile-toggle {
+    display: block;
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    z-index: 1001;
+  }
+
+  /* Hide the desktop quote button */
+  .nav-actions { display: none; }
+
+  /* The floating mobile menu card */
+  .nav-menu-container {
+    position: absolute;
+    top: 80px; /* Drops down below navbar */
+    left: 5%;
+    width: 90%;
+    background: rgba(30, 41, 59, 0.95); /* Dark card background */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    
+    /* Smooth animation */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+  }
+
+  /* State when open */
+  .nav-menu-container.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .nav-links {
+    flex-direction: column;
+    align-items: stretch; /* Make links full width for easier tapping */
+    gap: 1rem;
+  }
+
+  .nav-links li { width: 100%; text-align: center; }
+  
+  .nav-links li a {
+    justify-content: center;
+    padding: 12px 0;
+    font-size: 1.1rem;
+    border-radius: 8px;
+  }
+
+  .nav-links li a:hover, .nav-links li a.active-link {
+    background-color: rgba(255, 255, 255, 0.05);
+    padding: 12px 0;
+  }
+
+  /* Show quote button inside mobile menu */
+  .mobile-quote-btn { 
+    display: block; 
+    margin-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1.5rem;
+  }
+  
+  .mobile-quote-btn .btn-quote {
+    justify-content: center;
+    width: 100%;
+  }
+}

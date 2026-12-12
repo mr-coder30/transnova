@@ -1,0 +1,68 @@
+/* 1. Import a clean, modern font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* 2. CSS Variables (Colors for the TransNova Theme) */
+:root {
+  --bg-dark: #0B132B;       /* Main background */
+  --bg-card: #1C2541;       /* Form/Card background */
+  --text-main: #f8fafc;     /* White text */
+  --text-muted: #94a3b8;    /* Gray subtext */
+  --primary-blue: #3A506B;  /* Buttons and accents */
+  --border-color: #5BC0BE;  /* Subtle borders */
+}
+
+/* 3. Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  /* Mobile App feel: removes the blue highlight when tapping on mobile */
+  -webkit-tap-highlight-color: transparent; 
+}
+
+/* 4. THE OVERFLOW FIX (Crucial for your assignment) */
+html, body {
+  width: 100%;
+  max-width: 100vw;
+  overflow-x: hidden; /* Absolutely kills horizontal scrolling */
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  /* Mobile App feel: smooth scrolling for anchor links */
+  scroll-behavior: smooth; 
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 5. Media Reset */
+img, video, canvas, svg {
+  display: block;
+  max-width: 100%; /* Prevents images from breaking the layout on mobile */
+  height: auto;
+}
+
+/* 6. Link & Button Reset */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  border: none;
+  outline: none;
+}
+
+/* App-like scrollbar (Optional but looks great) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
