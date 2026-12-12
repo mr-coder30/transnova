@@ -4,6 +4,8 @@ A modern, responsive logistics website built with **React.js and Vite**, featuri
 
 TransNova Logistics is a fictional logistics company website designed to provide a modern digital experience for customers looking to explore freight and transportation services.
 
+**Live link:** [https://transnova.vercel.app/](https://transnova.vercel.app/)
+
 ---
 
 ## ✨ Features
